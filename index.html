@@ -8,11 +8,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Учёт и Лимиты">
-<link rel="manifest" href="./manifest.json">
+<link id="pwa-manifest-link" rel="manifest" href="./manifest.json">
 <link id="pwa-apple-icon" rel="apple-touch-icon" sizes="512x512" href="">
 <link id="pwa-favicon" rel="icon" type="image/png" sizes="192x192" href="">
 
 <script>
+  // 1. Ранний перехват beforeinstallprompt строго до DOMContentLoaded
   window.__deferredInstallPrompt = null;
   window.addEventListener('beforeinstallprompt', function(e) {
     e.preventDefault();
@@ -23,7 +24,7 @@
 
   window.addEventListener('appinstalled', function() {
     window.__deferredInstallPrompt = null;
-    localStorage.setItem('unified_hide_install_btn', '1');
+    localStorage.setItem('unified_pwa_installed', '1');
     var btn = document.getElementById('btn-pwa-install');
     if (btn) btn.classList.add('hidden');
     if (typeof window.showToast === 'function') {
@@ -31,48 +32,112 @@
     }
   });
 
+  // 2. Генерация настоящих растровых PNG-иконок 192x192 и 512x512 и динамического манифеста (Blob)
+  (function setupDynamicPwa() {
+    function renderIconDataUrl(size, isMaskable) {
+      var canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      var ctx = canvas.getContext('2d');
+
+      if (isMaskable) {
+        ctx.fillStyle = '#220e08';
+        ctx.fillRect(0, 0, size, size);
+      }
+
+      var pad = Math.round(size * (isMaskable ? 0.12 : 0.04));
+      var inner = size - pad * 2;
+      var radius = Math.round(inner * 0.24);
+      var borderW = Math.max(2, Math.round(inner * 0.045));
+
+      function roundRectPath(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      var grad = ctx.createLinearGradient(pad, pad, pad + inner, pad + inner);
+      grad.addColorStop(0, '#faf4e4');
+      grad.addColorStop(0.55, '#fad7a8');
+      grad.addColorStop(1, '#f5e6cb');
+
+      roundRectPath(pad, pad, inner, inner, radius);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.lineWidth = borderW;
+      ctx.strokeStyle = '#d66242';
+      ctx.stroke();
+
+      var dots = [
+        { cx: 14.5 / 40, cy: 14.0 / 40, r: 6.2 / 40, color: '#00AAFF' },
+        { cx: 27.2 / 40, cy: 13.5 / 40, r: 4.5 / 40, color: '#CB11AB' },
+        { cx: 13.5 / 40, cy: 26.5 / 40, r: 3.5 / 40, color: '#82D127' },
+        { cx: 25.5 / 40, cy: 25.5 / 40, r: 6.8 / 40, color: '#d66242' }
+      ];
+
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        ctx.beginPath();
+        ctx.arc(pad + d.cx * inner, pad + d.cy * inner, d.r * inner, 0, Math.PI * 2);
+        ctx.fillStyle = d.color;
+        ctx.fill();
+      }
+
+      return canvas.toDataURL('image/png');
+    }
+
+    try {
+      var png192Any = renderIconDataUrl(192, false);
+      var png512Any = renderIconDataUrl(512, false);
+      var png512Maskable = renderIconDataUrl(512, true);
+
+      var appleLink = document.getElementById('pwa-apple-icon');
+      if (appleLink) appleLink.href = png512Any;
+
+      var favLink = document.getElementById('pwa-favicon');
+      if (favLink) favLink.href = png192Any;
+
+      var startUrl = new URL('./index.html', window.location.href).href;
+      var scopeUrl = new URL('./', window.location.href).href;
+
+      var dynamicManifest = {
+        id: scopeUrl,
+        name: 'Учёт продаж и Лимиты — Авито, Влада, ВБ',
+        short_name: 'Учёт и Лимиты',
+        description: 'Единый учёт лимитов Авито 1 (1+2), Влада, ВБ (150), подготовки товаров и продаж',
+        start_url: startUrl,
+        scope: scopeUrl,
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#220e08',
+        theme_color: '#220e08',
+        icons: [
+          { src: png192Any, sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: png512Any, sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: png512Maskable, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+        ]
+      };
+
+      var blob = new Blob([JSON.stringify(dynamicManifest)], { type: 'application/manifest+json' });
+      var manifestUrl = URL.createObjectURL(blob);
+      var manifestLink = document.getElementById('pwa-manifest-link');
+      if (manifestLink) manifestLink.href = manifestUrl;
+    } catch (err) {}
+  })();
+
   if ('serviceWorker' in navigator && window.location.protocol.indexOf('http') === 0) {
     window.addEventListener('load', function() {
       navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function() {});
     });
   }
-
-  (function generateFavicons() {
-    try {
-      var c = document.createElement('canvas');
-      c.width = 512; c.height = 512;
-      var ctx = c.getContext('2d');
-      var grad = ctx.createLinearGradient(0, 0, 512, 512);
-      grad.addColorStop(0, '#3b1b12');
-      grad.addColorStop(1, '#d66242');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 512, 512);
-
-      ctx.fillStyle = '#faf4e4';
-      ctx.beginPath();
-      ctx.roundRect(64, 64, 384, 384, 88);
-      ctx.fill();
-
-      var dots = [
-        { x: 192, y: 192, r: 58, color: '#00AAFF' },
-        { x: 326, y: 184, r: 42, color: '#CB11AB' },
-        { x: 184, y: 326, r: 36, color: '#82D127' },
-        { x: 314, y: 314, r: 64, color: '#d66242' }
-      ];
-      dots.forEach(function(d) {
-        ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fillStyle = d.color;
-        ctx.fill();
-      });
-
-      var dataUrl = c.toDataURL('image/png');
-      var appleLink = document.getElementById('pwa-apple-icon');
-      var favLink = document.getElementById('pwa-favicon');
-      if (appleLink) appleLink.href = dataUrl;
-      if (favLink) favLink.href = dataUrl;
-    } catch (e) {}
-  })();
 </script>
 
 <title>Трекер Лимитов и Учёт Продаж</title>
@@ -265,9 +330,9 @@
         </div>
       </div>
 
-      <!-- Actions & PWA Install Button -->
+      <!-- Actions & PWA Install Button (hidden after install or in standalone mode) -->
       <div class="flex items-center gap-1.5 flex-wrap">
-        <button onclick="triggerPwaInstall()" id="btn-pwa-install" class="bg-gradient-to-r from-orange-500 to-amber-400 hover:from-orange-400 hover:to-amber-300 text-slate-950 border border-[#fad7a8] font-black text-xs px-2.5 py-1.5 rounded-lg shadow-sm transition flex items-center gap-1">
+        <button onclick="triggerPwaInstall()" id="btn-pwa-install" class="hidden bg-gradient-to-r from-orange-500 to-amber-400 hover:from-orange-400 hover:to-amber-300 text-slate-950 border border-[#fad7a8] font-black text-xs px-2.5 py-1.5 rounded-lg shadow-sm transition flex items-center gap-1">
           <span>📲 Установить</span>
         </button>
         <button onclick="openNewListingModal()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs px-3 py-1.5 rounded-lg shadow-sm transition flex items-center gap-1">
@@ -389,8 +454,9 @@
 
       <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] font-bold text-slate-600">
         <span>Подсветка проданных:</span>
-        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-950 border border-emerald-300">🟢 Авито 1 / Влада</span>
-        <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-950 border border-purple-300">🟣 ВБ</span>
+        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-950 border border-emerald-300">🟢 Авито 1</span>
+        <span class="px-2 py-0.5 rounded bg-fuchsia-100 text-fuchsia-950 border border-fuchsia-300">🟣 Влада (Авито 2)</span>
+        <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-950 border border-purple-300">🟪 ВБ</span>
         <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-950 border border-sky-300">🔵 Телеграм</span>
         <span class="px-2 py-0.5 rounded bg-lime-100 text-lime-950 border border-lime-300">🌿 Вацап</span>
         <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-950 border border-amber-300">🟠 Мах</span>
@@ -979,30 +1045,6 @@
   </div>
 </div>
 
-<!-- ==================== MODAL 2: PWA INSTALL HELP ==================== -->
-<div id="pwa-help-modal" onclick="if(event.target===this)closePwaHelpModal()" class="fixed inset-0 bg-slate-950/65 hidden items-center justify-center z-50 p-4">
-  <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-slate-200 space-y-3.5">
-    <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
-      <h3 class="text-base font-extrabold text-slate-900">📲 Установка приложения на экран</h3>
-      <button onclick="closePwaHelpModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
-    </div>
-    <div class="space-y-2.5 text-xs text-slate-700 leading-relaxed">
-      <div class="p-3 rounded-xl bg-sky-50 border border-sky-200">
-        <p class="font-extrabold text-sky-950 mb-1">🤖 Android (Google Chrome):</p>
-        <p>Откройте ссылку на GitHub Pages в Chrome → нажмите меню <strong>⋮</strong> (три точки справа сверху) → выберите <strong>«Добавить на гл. экран»</strong> → <strong>«Установить»</strong>. Приложение установится как отдельная программа без значка браузера!</p>
-      </div>
-      <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
-        <p class="font-extrabold text-indigo-950 mb-1">🍎 iPhone / iPad (Safari):</p>
-        <p>Откройте страницу в <strong>Safari</strong> → нажмите <strong>«Поделиться»</strong> (квадрат со стрелкой вверх) → выберите <strong>«На экран „Домой“»</strong> → <strong>«Добавить»</strong>.</p>
-      </div>
-    </div>
-    <div class="flex items-center justify-between pt-1">
-      <button onclick="hideInstallBtnForever()" class="text-xs text-slate-500 underline font-semibold">Скрыть кнопку в шапке</button>
-      <button onclick="closePwaHelpModal()" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">Понятно</button>
-    </div>
-  </div>
-</div>
-
 <!-- ==================== CONFIRM DELETE / RENAME MODAL ==================== -->
 <div id="confirm-modal" onclick="if(event.target===this)closeConfirmModal()" class="fixed inset-0 bg-slate-950/65 hidden items-center justify-center z-50 p-4">
   <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
@@ -1023,55 +1065,40 @@
 function isAppInstalledStandalone() {
   return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
          (window.navigator && window.navigator.standalone === true) ||
-         localStorage.getItem('unified_hide_install_btn') === '1';
+         localStorage.getItem('unified_pwa_installed') === '1';
 }
 
 function updatePwaInstallButton() {
   const btn = document.getElementById('btn-pwa-install');
   if (!btn) return;
-  if (window.__deferredInstallPrompt) {
-    btn.classList.remove('hidden');
-    return;
-  }
   if (isAppInstalledStandalone()) {
     btn.classList.add('hidden');
-  } else {
+    return;
+  }
+  if (window.__deferredInstallPrompt) {
     btn.classList.remove('hidden');
+  } else {
+    btn.classList.add('hidden');
   }
 }
 
 async function triggerPwaInstall() {
   const promptEvent = window.__deferredInstallPrompt;
-  if (promptEvent) {
-    try {
-      await promptEvent.prompt();
-      const choice = await promptEvent.userChoice;
-      window.__deferredInstallPrompt = null;
-      if (choice && choice.outcome === 'accepted') {
-        localStorage.setItem('unified_hide_install_btn', '1');
-        updatePwaInstallButton();
-        showToast('📲 Установка приложения запущена...');
-      }
-      return;
-    } catch (e) {}
-  }
-  document.getElementById('pwa-help-modal').classList.remove('hidden');
-  document.getElementById('pwa-help-modal').classList.add('flex');
+  if (!promptEvent) return;
+  try {
+    await promptEvent.prompt();
+    const choice = await promptEvent.userChoice;
+    window.__deferredInstallPrompt = null;
+    if (choice && choice.outcome === 'accepted') {
+      localStorage.setItem('unified_pwa_installed', '1');
+      const btn = document.getElementById('btn-pwa-install');
+      if (btn) btn.classList.add('hidden');
+      showToast('📲 Установка приложения запущена...');
+    }
+  } catch (e) {}
 }
 
-function closePwaHelpModal() {
-  document.getElementById('pwa-help-modal').classList.add('hidden');
-  document.getElementById('pwa-help-modal').classList.remove('flex');
-}
-
-function hideInstallBtnForever() {
-  localStorage.setItem('unified_hide_install_btn', '1');
-  updatePwaInstallButton();
-  closePwaHelpModal();
-  showToast('Кнопка установки скрыта');
-}
-
-// ==================== 0B. PLATFORM SVG ICONS (RESTORED) ====================
+// ==================== 0B. PLATFORM SVG ICONS ====================
 function getPlatformSmallSvg(platform, size = 30) {
   const p = normalizeSoldWhere(platform, true);
   if (p === 'Авито 1') {
@@ -1139,7 +1166,6 @@ const STORAGE_KEYS = {
 };
 
 const WB_MAX_LIMIT = 150;
-// Авито 1 = основной + связанный; Влада = Авито 2
 const SALES_PLATFORMS = ['Авито 1', 'Влада', 'ВБ', 'Вацап', 'Телеграм', 'Мах'];
 const MONTHS_RU = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const MONTHS_SHORT = ['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
@@ -1263,7 +1289,6 @@ function escapeHtml(str) {
   return d.innerHTML;
 }
 
-// Важно: Авито 1 = основной + связанный; Влада = Авито 2
 function normalizeSoldWhere(rawWhere, isSold) {
   const s = (rawWhere || '').toLowerCase().trim();
   if (!s && !isSold) return '';
