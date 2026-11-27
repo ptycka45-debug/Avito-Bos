@@ -244,59 +244,63 @@
         </button>
         <label class="bg-[#472217] hover:bg-[#6e3b2a] text-[#faf4e4] border border-[#6e3b2a] font-bold text-xs px-2.5 py-1.5 rounded-lg cursor-pointer transition" title="Импортировать JSON из старых программ или бэкап">
           ⬆️ Импорт
-          <input type="file" id="universalImportInput" accept=".json,.xlsx,.xls,application/json" class="hidden" onchange="handleUniversalImport(event)">
+          <input type="file" id="universalImportInput" accept=".json,.xlsx,.xls,application/json,text/plain" class="hidden" onchange="handleUniversalImport(event)">
         </label>
+        <button onclick="askResetDatabase()" class="bg-rose-950/80 hover:bg-rose-800 text-rose-200 border border-rose-700/60 font-bold text-xs px-2 py-1.5 rounded-lg transition" title="Очистить базу перед чистым импортом">
+          🗑️
+        </button>
       </div>
     </div>
 
-    <!-- Active Unsold Counters Bar (Авито 1 | Влада | ВБ 150) -->
+    <!-- Active Unsold Counters Bar (Авито 1, Влада, ВБ 150) -->
     <div class="grid grid-cols-3 gap-2">
-      <button onclick="quickFilterByChannel('avito1')" class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-sky-600/90 to-blue-700/90 border border-sky-400/50 text-white shadow-xs hover:brightness-110 transition text-left">
+      <button onclick="quickFilterByChannel('avito1')" class="flex items-center justify-between px-3 py-2 rounded-xl bg-sky-950/80 border border-sky-500/40 hover:border-sky-400 transition">
         <div class="flex items-center gap-1.5 min-w-0">
-          <span class="w-2 h-2 rounded-full bg-white shrink-0"></span>
-          <span class="text-[11px] sm:text-xs font-extrabold truncate">Авито 1</span>
+          <span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span>
+          <span class="text-xs sm:text-sm font-extrabold text-sky-100 truncate">Авито 1</span>
         </div>
-        <span id="hdr-cnt-avito1" class="text-xs sm:text-sm font-black px-2 py-0.5 rounded-full bg-black/30 shrink-0">0</span>
+        <span id="hdr-cnt-avito1" class="text-xs sm:text-sm font-black px-2 py-0.5 rounded-full bg-sky-500 text-slate-950 shrink-0">0</span>
       </button>
 
-      <button onclick="quickFilterByChannel('vlada')" class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-purple-600/90 to-fuchsia-700/90 border border-fuchsia-400/50 text-white shadow-xs hover:brightness-110 transition text-left">
+      <button onclick="quickFilterByChannel('vlada')" class="flex items-center justify-between px-3 py-2 rounded-xl bg-fuchsia-950/80 border border-fuchsia-500/40 hover:border-fuchsia-400 transition">
         <div class="flex items-center gap-1.5 min-w-0">
-          <span class="w-2 h-2 rounded-full bg-fuchsia-200 shrink-0"></span>
-          <span class="text-[11px] sm:text-xs font-extrabold truncate">Влада</span>
+          <span class="w-2 h-2 rounded-full bg-fuchsia-400 shrink-0"></span>
+          <span class="text-xs sm:text-sm font-extrabold text-fuchsia-100 truncate">Влада</span>
         </div>
-        <span id="hdr-cnt-vlada" class="text-xs sm:text-sm font-black px-2 py-0.5 rounded-full bg-black/30 shrink-0">0</span>
+        <span id="hdr-cnt-vlada" class="text-xs sm:text-sm font-black px-2 py-0.5 rounded-full bg-fuchsia-500 text-slate-950 shrink-0">0</span>
       </button>
 
-      <button onclick="quickFilterByChannel('wb')" id="hdr-wb-btn" class="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-[#cb11ab]/90 to-[#481173]/95 border border-pink-400/50 text-white shadow-xs hover:brightness-110 transition text-left">
+      <button onclick="quickFilterByChannel('wb')" class="flex items-center justify-between px-3 py-2 rounded-xl bg-purple-950/90 border border-purple-400/50 hover:border-purple-300 transition">
         <div class="flex items-center gap-1.5 min-w-0">
-          <span class="text-[10px] font-black px-1 rounded bg-white text-[#481173] shrink-0">WB</span>
-          <span class="text-[11px] sm:text-xs font-extrabold truncate hidden sm:inline">Лимит</span>
+          <span class="text-[11px] font-black px-1.5 py-0.2 rounded bg-purple-600 text-white shrink-0">WB</span>
+          <span class="text-xs sm:text-sm font-extrabold text-purple-100 truncate hidden sm:inline">ВБ</span>
         </div>
-        <span id="hdr-cnt-wb" class="text-xs sm:text-sm font-black px-2 py-0.5 rounded-full bg-black/35 shrink-0">0 / 150</span>
+        <span id="hdr-cnt-wb" class="text-xs sm:text-sm font-black px-2 py-0.5 rounded-full bg-black/35 text-white shrink-0">0 / 150</span>
       </button>
     </div>
 
-    <!-- Navigation Tabs (7 Sheets) -->
-    <nav class="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar">
-      <button onclick="switchMainTab('listings')" id="nav-listings" class="nav-pill active px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-[#e8c6a5]">
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
+      <button onclick="switchMainTab('listings')" id="nav-listings" class="nav-pill active px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-[#e8c6a5] hover:bg-white/10">
         📋 Выкладка
       </button>
-      <button onclick="switchMainTab('prep')" id="nav-prep" class="nav-pill px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-[#e8c6a5]">
-        📸 Подготовка <span id="nav-prep-badge" class="ml-1 px-1.5 py-0.2 rounded-full bg-white/15 text-[10px]">0</span>
+      <button onclick="switchMainTab('prep')" id="nav-prep" class="nav-pill px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-[#e8c6a5] hover:bg-white/10 flex items-center gap-1">
+        <span>📸 Подготовка</span>
+        <span id="nav-prep-badge" class="px-1.5 py-0.2 rounded-full bg-white/15 text-[10px]">0</span>
       </button>
-      <button onclick="switchMainTab('sales')" id="nav-sales" class="nav-pill px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-[#e8c6a5]">
+      <button onclick="switchMainTab('sales')" id="nav-sales" class="nav-pill px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-[#e8c6a5] hover:bg-white/10">
         💰 Продажи
       </button>
-      <button onclick="switchMainTab('months')" id="nav-months" class="nav-pill px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-[#e8c6a5]">
+      <button onclick="switchMainTab('months')" id="nav-months" class="nav-pill px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-[#e8c6a5] hover:bg-white/10">
         📈 Месяцы
       </button>
-      <button onclick="switchMainTab('daily')" id="nav-daily" class="nav-pill px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-[#e8c6a5]">
+      <button onclick="switchMainTab('daily')" id="nav-daily" class="nav-pill px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-[#e8c6a5] hover:bg-white/10">
         ✨ Отчёт за день
       </button>
-      <button onclick="switchMainTab('dashboard')" id="nav-dashboard" class="nav-pill px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-[#e8c6a5]">
+      <button onclick="switchMainTab('dashboard')" id="nav-dashboard" class="nav-pill px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-[#e8c6a5] hover:bg-white/10">
         📊 Дашборд
       </button>
-      <button onclick="switchMainTab('catalog')" id="nav-catalog" class="nav-pill px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-[#e8c6a5]">
+      <button onclick="switchMainTab('catalog')" id="nav-catalog" class="nav-pill px-3 py-1.5 rounded-xl border border-transparent text-xs font-bold text-[#e8c6a5] hover:bg-white/10">
         📚 Справочник
       </button>
     </nav>
@@ -304,11 +308,11 @@
   </div>
 </header>
 
-<!-- ==================== MAIN CONTAINER ==================== -->
-<main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 space-y-4">
+<!-- ==================== MAIN CONTENT ==================== -->
+<main class="flex-1 max-w-7xl w-full mx-auto px-2.5 sm:px-6 py-4">
 
   <!-- ===================================================================== -->
-  <!-- SHEET 1: ВЫКЛАДКА ОБЪЯВЛЕНИЙ (ОБЩАЯ ТАБЛИЦА)                         -->
+  <!-- SHEET 1: ВЫКЛАДКА ОБЪЯВЛЕНИЙ (ОБЩАЯ ТАБЛИЦА)                          -->
   <!-- ===================================================================== -->
   <section id="sheet-listings" class="space-y-3">
     <div class="light-card p-3 space-y-2.5">
@@ -327,35 +331,33 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-        <div class="sm:col-span-5">
-          <input type="text" id="listings-search" oninput="renderListingsTable()" placeholder="🔍 Поиск по товару, категории Авито или ВБ..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-medium bg-white focus:ring-2 focus:ring-sky-500 outline-none">
-        </div>
-        <div class="sm:col-span-4">
-          <select id="listings-platform-filter" onchange="renderListingsTable()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-white">
-            <option value="all">Все площадки выкладки</option>
-            <option value="avito1">🔵 Авито 1 (1 + 2)</option>
-            <option value="avito1_1">🔵 Авито 1 (основной 1)</option>
-            <option value="avito1_2">🔷 Авито 1 (связанный 2)</option>
-            <option value="vlada">🟣 Влада (Авито 2)</option>
-            <option value="wb">🟪 ВБ (Валдберис)</option>
-            <option value="tg">💠 Телеграм</option>
-            <option value="wa">🌿 Вацап</option>
-            <option value="max">🟠 Мах (MAX)</option>
-          </select>
-        </div>
-        <div class="sm:col-span-3 flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
-          <span class="text-[11px] text-slate-500 font-semibold shrink-0">Дата расчёта:</span>
-          <input type="date" id="ref-today" onchange="renderEverything()" class="w-full text-xs font-bold text-slate-800 bg-transparent outline-none">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <input type="text" id="listings-search" oninput="renderListingsTable()" placeholder="🔍 Поиск по товару, категории Авито или ВБ..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-medium bg-white outline-none focus:ring-2 focus:ring-sky-500">
+
+        <select id="listings-platform-filter" onchange="renderListingsTable()" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-white outline-none">
+          <option value="all">Все площадки выкладки</option>
+          <option value="avito1">🔵 Авито 1 (все)</option>
+          <option value="avito1_1">🔵 Авито 1 — 1 основной</option>
+          <option value="avito1_2">🔵 Авито 1 — 2 связанный</option>
+          <option value="vlada">🟣 Влада (Авито 2)</option>
+          <option value="wb">🟪 ВБ (Валдберис)</option>
+          <option value="tg">💠 Телеграм</option>
+          <option value="wa">🌿 Вацап</option>
+          <option value="max">🟠 Мах (MAX)</option>
+        </select>
+
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-slate-600 whitespace-nowrap">Дата расчёта:</span>
+          <input type="date" id="ref-today" onchange="renderEverything()" class="w-full border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-bold bg-white">
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] font-bold text-slate-600">
+      <div class="flex flex-wrap items-center gap-1.5 text-[10.5px] font-bold text-slate-600 pt-0.5">
         <span>Подсветка проданных:</span>
         <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-950 border border-emerald-300">🟢 Авито 1</span>
         <span class="px-2 py-0.5 rounded bg-fuchsia-100 text-fuchsia-950 border border-fuchsia-300">🟣 Влада (Авито 2)</span>
         <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-950 border border-purple-300">🟪 ВБ</span>
-        <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-950 border border-sky-300">🔵 Телеграм</span>
+        <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-950 border border-sky-300">💠 Телеграм</span>
         <span class="px-2 py-0.5 rounded bg-lime-100 text-lime-950 border border-lime-300">🌿 Вацап</span>
         <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-950 border border-amber-300">🟠 Мах</span>
       </div>
@@ -369,12 +371,12 @@
               <th class="py-3 px-3 font-bold whitespace-nowrap">Дата / <span class="text-emerald-300">Продажа</span></th>
               <th class="py-3 px-3 font-bold">Товар</th>
               <th class="py-3 px-2 font-bold text-center">Где выложено</th>
-              <th class="py-3 px-3 font-bold">Категория Авито / <span class="text-fuchsia-300">ВБ</span></th>
-              <th class="py-3 px-2 font-bold text-center">Лимит Авито</th>
-              <th class="py-3 px-2 font-bold text-center">Освободится</th>
-              <th class="py-3 px-2 font-bold">Статус Авито</th>
-              <th class="py-3 px-3 font-bold text-right">Сумма / Где</th>
-              <th class="py-3 px-3 font-bold text-center">Действия</th>
+              <th class="py-3 px-3 font-bold">Категория Авито / <span class="text-purple-300">ВБ</span></th>
+              <th class="py-3 px-2 font-bold text-center whitespace-nowrap">Лимиты</th>
+              <th class="py-3 px-2 font-bold text-center whitespace-nowrap">Освобод.</th>
+              <th class="py-3 px-2 font-bold whitespace-nowrap">Статус Авито</th>
+              <th class="py-3 px-3 font-bold text-right whitespace-nowrap">Сумма / Где</th>
+              <th class="py-3 px-3 font-bold text-center whitespace-nowrap">Действия</th>
             </tr>
           </thead>
           <tbody id="listings-tbody" class="divide-y divide-slate-200"></tbody>
@@ -384,153 +386,117 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SHEET 2: ПОДГОТОВКА ТОВАРОВ (ОФОРМЛЕНИЕ КАК В ОРИГИНАЛЕ)              -->
+  <!-- SHEET 2: ПОДГОТОВКА ТОВАРОВ (СВЯЗАНА С ОБЩЕЙ ТАБЛИЦЕЙ)                -->
   <!-- ===================================================================== -->
-  <section id="sheet-prep" class="hidden max-w-3xl mx-auto space-y-3.5">
+  <section id="sheet-prep" class="hidden max-w-3xl mx-auto space-y-4">
     <div class="warm-card p-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h2 class="text-base font-extrabold text-[#3b1b12] flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#d66242]"></span>
-          <span>Новый товар в работу</span>
-        </h2>
-        <span class="text-xs text-[#6e3b2a] font-semibold">📷 и ✨ идут в Отчёт за день</span>
-      </div>
-
+      <h2 class="text-base font-extrabold text-[#3b1b12] mb-3 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#d66242]"></span>
+        <span>Новый товар в подготовку</span>
+      </h2>
       <form onsubmit="addPrepItem(event)" class="flex flex-col sm:flex-row gap-2">
-        <input type="text" id="prep-new-name" placeholder="Название товара..." required class="warm-input flex-1">
-        <label class="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#f5dce0] border border-[#c97b79] cursor-pointer select-none shrink-0">
-          <input type="checkbox" id="prep-new-fairy" class="w-4 h-4 accent-[#d66242]">
-          <span class="text-xs font-extrabold text-[#3b1b12]">🧚 От феи</span>
-        </label>
-        <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#d66242] hover:bg-[#b84e31] text-[#faf4e4] border border-[#3b1b12] text-sm font-extrabold transition shrink-0">
-          + Добавить
-        </button>
+        <input type="text" id="prep-new-name" placeholder="Название товара для съёмки и выкладки..." class="warm-input flex-1" required>
+        <div class="flex items-center gap-2">
+          <label class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#f5dce0] border border-[#c97b79] cursor-pointer text-xs font-bold text-[#3b1b12] shrink-0">
+            <input type="checkbox" id="prep-new-fairy" class="w-4 h-4 accent-[#d66242]">
+            <span>🧚 От феи</span>
+          </label>
+          <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#d66242] hover:bg-[#b84e31] text-[#faf4e4] border border-[#3b1b12] text-xs font-extrabold whitespace-nowrap">
+            + Добавить
+          </button>
+        </div>
       </form>
     </div>
 
-    <div id="prep-list-container" class="space-y-2"></div>
+    <div id="prep-list-container" class="space-y-2.5"></div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SHEET 3: ТРЕКЕР ПРОДАЖ (АВИТО 1 = 1+2, АВИТО 2 = ВЛАДА)               -->
+  <!-- SHEET 3: ТРЕКЕР ПРОДАЖ                                                -->
   <!-- ===================================================================== -->
   <section id="sheet-sales" class="hidden max-w-3xl mx-auto space-y-4">
     <div class="warm-card p-4">
-      <div class="flex items-center justify-between mb-3">
-        <h2 class="text-base font-extrabold text-[#3b1b12] flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#d66242]"></span>
-          <span>Новая продажа</span>
-        </h2>
-        <span class="text-[11px] text-[#6e3b2a] font-semibold">Авито 1 (1+2) • Авито 2 (Влада)</span>
-      </div>
-
+      <h2 class="text-base font-extrabold text-[#3b1b12] mb-3 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#d66242]"></span>
+        <span>Быстро добавить продажу вручную</span>
+      </h2>
       <form onsubmit="addManualSale(event)" class="space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] font-bold uppercase text-[#6e3b2a] mb-1">Дата продажи</label>
-            <input type="date" id="sale-date-inp" required class="warm-input">
+            <input type="date" id="sale-date-inp" class="warm-input" required>
           </div>
           <div>
             <label class="block text-[11px] font-bold uppercase text-[#6e3b2a] mb-1">Сумма продажи (₽)</label>
-            <input type="number" id="sale-amount-inp" step="0.01" min="0" inputmode="decimal" placeholder="0" required class="warm-input">
+            <input type="number" id="sale-amount-inp" step="0.01" min="0" placeholder="0" class="warm-input" required>
           </div>
         </div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase text-[#6e3b2a] mb-1">Площадка</label>
-          <div class="grid grid-cols-6 gap-1.5" id="sale-platform-btns">
-            <button type="button" data-plat="Авито 1" onclick="selectSalePlatform('Авито 1')" class="sale-plat-btn active flex items-center justify-center py-1.5 px-1 rounded-xl border-2 border-[#d66242] bg-[#fad7a8]" title="Авито 1 (Основной + Связанный)">
-              <svg width="30" height="30" viewBox="0 0 40 40">
-                <rect width="40" height="40" rx="11" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-                <circle cx="15" cy="14" r="4.5" fill="#00AAFF"/>
-                <circle cx="24.5" cy="12" r="3" fill="#00E065"/>
-                <circle cx="13.5" cy="24" r="3.2" fill="#9747FF"/>
-                <circle cx="23.5" cy="23.5" r="5.2" fill="#FF4053"/>
-                <circle cx="31.5" cy="31.5" r="7" fill="#0f172a"/>
-                <text x="31.5" y="34.8" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" font-family="sans-serif">1</text>
-              </svg>
+          <label class="block text-[11px] font-bold uppercase text-[#6e3b2a] mb-1">Площадка продажи</label>
+          <div class="grid grid-cols-6 gap-1.5" id="sale-plat-buttons">
+            <button type="button" data-plat="Авито 1" onclick="selectSalePlatform('Авито 1')" class="sale-plat-btn active flex items-center justify-center py-1.5 px-1 rounded-xl border-2 border-[#d66242] bg-[#fad7a8]" aria-label="Авито 1">
+              <svg width="32" height="32" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/><circle cx="15" cy="14" r="4.5" fill="#00AAFF"/><circle cx="24.5" cy="12" r="3" fill="#00E065"/><circle cx="13.5" cy="24" r="3.2" fill="#9747FF"/><circle cx="23.5" cy="23.5" r="5.2" fill="#FF4053"/><circle cx="31.5" cy="31.5" r="7" fill="#0f172a"/><text x="31.5" y="34.8" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" font-family="sans-serif">1</text></svg>
             </button>
-            <button type="button" data-plat="Влада" onclick="selectSalePlatform('Влада')" class="sale-plat-btn flex items-center justify-center py-1.5 px-1 rounded-xl border border-[#dec5a4] bg-[#f2e4ca]" title="Авито 2 (Влада)">
-              <svg width="30" height="30" viewBox="0 0 40 40">
-                <rect width="40" height="40" rx="11" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
-                <circle cx="15" cy="14" r="4.5" fill="#00AAFF"/>
-                <circle cx="24.5" cy="12" r="3" fill="#00E065"/>
-                <circle cx="13.5" cy="24" r="3.2" fill="#9747FF"/>
-                <circle cx="23.5" cy="23.5" r="5.2" fill="#FF4053"/>
-                <circle cx="31.5" cy="31.5" r="7" fill="#059669"/>
-                <text x="31.5" y="34.8" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" font-family="sans-serif">2</text>
-              </svg>
+            <button type="button" data-plat="Влада" onclick="selectSalePlatform('Влада')" class="sale-plat-btn flex items-center justify-center py-1.5 px-1 rounded-xl border border-[#dec5a4] bg-[#f2e4ca]" aria-label="Авито 2 (Влада)">
+              <svg width="32" height="32" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/><circle cx="15" cy="14" r="4.5" fill="#00AAFF"/><circle cx="24.5" cy="12" r="3" fill="#00E065"/><circle cx="13.5" cy="24" r="3.2" fill="#9747FF"/><circle cx="23.5" cy="23.5" r="5.2" fill="#FF4053"/><circle cx="31.5" cy="31.5" r="7" fill="#059669"/><text x="31.5" y="34.8" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800" font-family="sans-serif">2</text></svg>
             </button>
-            <button type="button" data-plat="ВБ" onclick="selectSalePlatform('ВБ')" class="sale-plat-btn flex items-center justify-center py-1.5 px-1 rounded-xl border border-[#dec5a4] bg-[#f2e4ca]" title="WB">
-              <svg width="30" height="30" viewBox="0 0 40 40">
-                <rect width="40" height="40" rx="11" fill="#7c118f"/>
-                <text x="20" y="25.5" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="900" font-family="sans-serif" letter-spacing="-0.5">WB</text>
-              </svg>
+            <button type="button" data-plat="ВБ" onclick="selectSalePlatform('ВБ')" class="sale-plat-btn flex items-center justify-center py-1.5 px-1 rounded-xl border border-[#dec5a4] bg-[#f2e4ca]" aria-label="WB">
+              <svg width="32" height="32" viewBox="0 0 40 40"><defs><linearGradient id="wbGradBtn" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#CB11AB"/><stop offset="100%" stop-color="#481173"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#wbGradBtn)"/><text x="20" y="25.5" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="900" font-family="sans-serif" letter-spacing="-0.5">WB</text></svg>
             </button>
-            <button type="button" data-plat="Вацап" onclick="selectSalePlatform('Вацап')" class="sale-plat-btn flex items-center justify-center py-1.5 px-1 rounded-xl border border-[#dec5a4] bg-[#f2e4ca]" title="Вацап">
-              <svg width="30" height="30" viewBox="0 0 40 40">
-                <rect width="40" height="40" rx="11" fill="#25D366"/>
-                <path d="M20 9.5c-5.8 0-10.5 4.7-10.5 10.5 0 1.9.5 3.7 1.4 5.3L9.5 30.5l5.4-1.4c1.5.8 3.3 1.3 5.1 1.3 5.8 0 10.5-4.7 10.5-10.5S25.8 9.5 20 9.5z" fill="#ffffff"/>
-                <path d="M25.4 23.2c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4-.1-.1-.5-1.3-.7-1.8-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8.6.3 1.1.4 1.4.5.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z" fill="#25D366"/>
-              </svg>
+            <button type="button" data-plat="Вацап" onclick="selectSalePlatform('Вацап')" class="sale-plat-btn flex items-center justify-center py-1.5 px-1 rounded-xl border border-[#dec5a4] bg-[#f2e4ca]" aria-label="Вацап">
+              <svg width="32" height="32" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#25D366"/><path d="M20 9.5c-5.8 0-10.5 4.7-10.5 10.5 0 1.9.5 3.7 1.4 5.3L9.5 30.5l5.4-1.4c1.5.8 3.3 1.3 5.1 1.3 5.8 0 10.5-4.7 10.5-10.5S25.8 9.5 20 9.5z" fill="#ffffff"/><path d="M25.4 23.2c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1-.2.2-.6.8-.8.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.2.2-.4.1-.1 0-.3 0-.4-.1-.1-.5-1.3-.7-1.8-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.7.3-.2.2-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8.6.3 1.1.4 1.4.5.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z" fill="#25D366"/></svg>
             </button>
-            <button type="button" data-plat="Телеграм" onclick="selectSalePlatform('Телеграм')" class="sale-plat-btn flex items-center justify-center py-1.5 px-1 rounded-xl border border-[#dec5a4] bg-[#f2e4ca]" title="Телеграм">
-              <svg width="30" height="30" viewBox="0 0 40 40">
-                <rect width="40" height="40" rx="11" fill="#2AABEE"/>
-                <path d="M28.5 12.2L10.3 19.2c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 10.8-6.8c.5-.3 1-.1.6.2l-8.8 7.9-.3 4.8c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.4z" fill="#ffffff"/>
-              </svg>
+            <button type="button" data-plat="Телеграм" onclick="selectSalePlatform('Телеграм')" class="sale-plat-btn flex items-center justify-center py-1.5 px-1 rounded-xl border border-[#dec5a4] bg-[#f2e4ca]" aria-label="Телеграм">
+              <svg width="32" height="32" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#2AABEE"/><path d="M28.5 12.2L10.3 19.2c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 10.8-6.8c.5-.3 1-.1.6.2l-8.8 7.9-.3 4.8c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.5-1.4z" fill="#ffffff"/></svg>
             </button>
-            <button type="button" data-plat="Мах" onclick="selectSalePlatform('Мах')" class="sale-plat-btn flex items-center justify-center py-1.5 px-1 rounded-xl border border-[#dec5a4] bg-[#f2e4ca]" title="Мах">
-              <svg width="30" height="30" viewBox="0 0 40 40">
-                <rect width="40" height="40" rx="11" fill="#5b5ce6"/>
-                <path d="M20 9.5c-5.8 0-10.5 4.4-10.5 9.8 0 2.5 1 4.8 2.7 6.5-.2 1.6-.9 3.3-.9 3.3s2.1-.3 3.9-1.2c1.5.6 3.1.9 4.8.9 5.8 0 10.5-4.4 10.5-9.8S25.8 9.5 20 9.5z" fill="#ffffff" fill-opacity="0.22"/>
-                <text x="20" y="24" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="900" font-family="sans-serif">M</text>
-              </svg>
+            <button type="button" data-plat="Мах" onclick="selectSalePlatform('Мах')" class="sale-plat-btn flex items-center justify-center py-1.5 px-1 rounded-xl border border-[#dec5a4] bg-[#f2e4ca]" aria-label="Мах">
+              <svg width="32" height="32" viewBox="0 0 40 40"><defs><linearGradient id="maxGradBtn" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#7C3AED"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#maxGradBtn)"/><path d="M20 9.5c-5.8 0-10.5 4.4-10.5 9.8 0 2.5 1 4.8 2.7 6.5-.2 1.6-.9 3.3-.9 3.3s2.1-.3 3.9-1.2c1.5.6 3.1.9 4.8.9 5.8 0 10.5-4.4 10.5-9.8S25.8 9.5 20 9.5z" fill="#ffffff" fill-opacity="0.22"/><text x="20" y="24" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="900" font-family="sans-serif">M</text></svg>
             </button>
           </div>
         </div>
 
         <div>
           <label class="block text-[11px] font-bold uppercase text-[#6e3b2a] mb-1">Название товара</label>
-          <input type="text" id="sale-product-inp" placeholder="Например: Сумка кожаная" required class="warm-input">
+          <input type="text" id="sale-product-inp" placeholder="Например: Сумка кожаная" class="warm-input" required>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#f5dce0] border border-[#c97b79] cursor-pointer">
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#f5dce0] border border-[#c97b79] cursor-pointer text-xs font-extrabold">
             <input type="checkbox" id="sale-fairy-inp" class="w-4 h-4 accent-[#d66242]">
-            <span class="text-xs font-extrabold text-[#3b1b12]">🧚 От феи</span>
+            <span>🧚 От феи</span>
           </label>
-          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#fad7a8] border border-[#ebb052] cursor-pointer">
+          <label class="flex items-center gap-2 p-2.5 rounded-xl bg-[#fad7a8] border border-[#ebb052] cursor-pointer text-xs font-extrabold">
             <input type="checkbox" id="sale-review-inp" class="w-4 h-4 accent-[#8f7d5b]">
-            <span class="text-xs font-extrabold text-[#3b1b12]">⭐ Есть отзыв</span>
+            <span>⭐ Есть отзыв</span>
           </label>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-[#d66242] hover:bg-[#b84e31] text-[#faf4e4] border border-[#3b1b12] font-extrabold text-sm transition">
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#d66242] hover:bg-[#b84e31] text-[#faf4e4] border border-[#3b1b12] text-sm font-extrabold">
           + Добавить продажу
         </button>
       </form>
     </div>
 
-    <div id="month-summary-card" class="warm-card p-4 relative overflow-hidden">
+    <div class="warm-card p-4 relative overflow-hidden" id="month-summary-card">
       <div class="season-art" id="season-art"></div>
       <div class="relative z-10">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 id="month-card-title" class="text-base font-extrabold text-[#3b1b12]">Итоги за месяц</h2>
+          <h2 class="text-base font-extrabold text-[#3b1b12]" id="month-card-title">Итоги за месяц</h2>
           <div class="flex items-center gap-1.5">
-            <button onclick="changeSalesMonth(-1)" class="px-3 py-1.5 rounded-xl border border-[#dec5a4] bg-[#faf4e4]/95 font-extrabold text-xs">&lt;</button>
-            <input type="month" id="sales-month-picker" onchange="renderSalesSheet()" class="border border-[#dec5a4] rounded-xl px-2.5 py-1.5 text-xs font-extrabold bg-[#faf4e4]/95">
-            <button onclick="changeSalesMonth(1)" class="px-3 py-1.5 rounded-xl border border-[#dec5a4] bg-[#faf4e4]/95 font-extrabold text-xs">&gt;</button>
+            <button type="button" onclick="changeSalesMonth(-1)" class="px-3 py-1.5 rounded-xl border border-[#dec5a4] bg-[#faf4e4] font-extrabold text-xs">&lt;</button>
+            <input type="month" id="sales-month-picker" onchange="renderSalesSheet()" class="border border-[#dec5a4] rounded-xl px-2.5 py-1.5 text-xs font-extrabold bg-[#faf4e4]">
+            <button type="button" onclick="changeSalesMonth(1)" class="px-3 py-1.5 rounded-xl border border-[#dec5a4] bg-[#faf4e4] font-extrabold text-xs">&gt;</button>
           </div>
         </div>
 
-        <div class="bg-[#faf4e4]/90 backdrop-blur-xs rounded-xl p-2 border border-[#6e3b2a]/25">
+        <div class="rounded-xl p-2 bg-[#faf4e4]/90 border border-[#6e3b2a]/25">
           <table class="w-full border-collapse sales-table">
             <thead>
               <tr>
-                <th>Площадка</th>
-                <th class="num">Заказы</th>
-                <th class="num">Сумма</th>
+                <th class="w-1/3">Площадка</th>
+                <th class="num w-1/3">Заказы</th>
+                <th class="num w-1/3">Сумма</th>
               </tr>
             </thead>
             <tbody id="sales-month-tbody"></tbody>
@@ -542,14 +508,14 @@
     <div class="warm-card p-4">
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-base font-extrabold text-[#3b1b12]">📊 Итоги за год</h2>
-        <span id="sales-year-badge" class="px-3 py-1 rounded-full bg-[#fad7a8] border border-[#dec5a4] text-xs font-extrabold text-[#3b1b12]">2026 год</span>
+        <span id="sales-year-badge" class="px-3 py-1 rounded-full bg-[#fad7a8] border border-[#dec5a4] text-xs font-extrabold">2026 год</span>
       </div>
       <table class="w-full border-collapse sales-table">
         <thead>
           <tr>
-            <th>Показатель</th>
-            <th class="num">Заказы</th>
-            <th class="num">Сумма</th>
+            <th class="w-1/3">Показатель</th>
+            <th class="num w-1/3">Заказы</th>
+            <th class="num w-1/3">Сумма</th>
           </tr>
         </thead>
         <tbody id="sales-year-tbody"></tbody>
@@ -558,7 +524,7 @@
 
     <div class="warm-card p-4">
       <div class="flex items-center justify-between mb-2">
-        <h2 class="text-base font-extrabold text-[#3b1b12]">Продажи за месяц</h2>
+        <h2 class="text-base font-extrabold text-[#3b1b12]">Проданные товары за месяц</h2>
         <span id="sales-month-count-badge" class="text-xs font-bold text-[#6e3b2a]">0 шт.</span>
       </div>
       <div id="sales-month-items-list" class="divide-y divide-[#6e3b2a]/15"></div>
@@ -566,19 +532,19 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SHEET 4: МЕСЯЦЫ (ГРАФИК ПРОДАЖ ПО МЕСЯЦАМ)                            -->
+  <!-- SHEET 4: ГРАФИК ПРОДАЖ ПО МЕСЯЦАМ                                     -->
   <!-- ===================================================================== -->
   <section id="sheet-months" class="hidden max-w-3xl mx-auto space-y-4">
-    <div class="warm-card p-4 overflow-hidden">
+    <div class="warm-card p-4">
       <div class="flex items-center justify-between mb-2">
-        <h2 class="text-base font-extrabold text-[#3b1b12]">Заработано 💰</h2>
+        <h2 class="text-base font-extrabold text-[#3b1b12]">Заработано по месяцам 💰</h2>
         <select id="chart-year-select" onchange="renderMonthsSheet()" class="border border-[#dec5a4] rounded-xl px-3 py-1.5 text-xs font-extrabold bg-[#f2e4ca]"></select>
       </div>
-      <div class="flex flex-wrap items-center gap-4 text-xs font-bold text-[#6e3b2a] mb-2">
-        <span><span class="inline-block w-3 h-3 rounded-xs bg-[#799ea8] mr-1 align-middle"></span>Всего заработано</span>
-        <span><span class="inline-block w-3 h-3 rounded-xs bg-[#c97b79] mr-1 align-middle"></span>В том числе от феи</span>
+      <div class="flex flex-wrap gap-4 mb-2 text-xs font-bold text-[#6e3b2a]">
+        <span><span class="inline-block w-2.5 h-2.5 rounded-xs bg-[#799ea8] mr-1"></span>Всего заработано</span>
+        <span><span class="inline-block w-2.5 h-2.5 rounded-xs bg-[#c97b79] mr-1"></span>В том числе от феи</span>
       </div>
-      <div class="bg-[#f7efe0] border border-[#dec5a4] rounded-xl p-2.5 overflow-hidden">
+      <div class="rounded-xl bg-[#f7efe0] border border-[#dec5a4] p-2.5 overflow-hidden">
         <div class="chart-canvas-box">
           <canvas id="months-chart-canvas"></canvas>
         </div>
@@ -587,10 +553,10 @@
 
     <div class="warm-card p-4">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="text-base font-extrabold text-[#3b1b12]">Количество заказов по месяцам</h2>
-        <select id="months-platform-filter" onchange="renderMonthsSheet()" class="border border-[#dec5a4] rounded-xl px-2.5 py-1.5 text-xs font-extrabold bg-[#f2e4ca]">
+        <h2 class="text-base font-extrabold text-[#3b1b12]">Детализация по месяцам</h2>
+        <select id="months-platform-filter" onchange="renderMonthsSheet()" class="border border-[#dec5a4] rounded-xl px-3 py-1.5 text-xs font-extrabold bg-[#f2e4ca]">
           <option value="all">Все площадки</option>
-          <option value="Авито 1">Авито 1 (1+2)</option>
+          <option value="Авито 1">Авито 1</option>
           <option value="Влада">Авито 2 (Влада)</option>
           <option value="ВБ">WB</option>
           <option value="Вацап">Вацап</option>
@@ -598,14 +564,14 @@
           <option value="Мах">Мах</option>
         </select>
       </div>
-      <div id="months-breakdown-list" class="divide-y divide-[#6e3b2a]/15"></div>
+      <div id="months-breakdown-list" class="divide-y divide-[#6e3b2a]/10"></div>
       <div class="mt-3 space-y-2">
-        <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#dce7eb] border border-[#dec5a4] font-extrabold text-xs sm:text-sm">
-          <span>Количество заказов:</span>
+        <div class="p-3 rounded-xl bg-[#dce7eb] border border-[#dec5a4] flex justify-between text-xs sm:text-sm font-extrabold">
+          <span>Количество заказов за год:</span>
           <span id="months-total-orders">0 шт.</span>
         </div>
-        <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-[#fad7a8] border border-[#dec5a4] font-extrabold text-xs sm:text-sm">
-          <span>Сумма продаж:</span>
+        <div class="p-3 rounded-xl bg-[#fad7a8] border border-[#dec5a4] flex justify-between text-xs sm:text-sm font-extrabold">
+          <span>Сумма продаж за год:</span>
           <span id="months-total-sum">0 ₽</span>
         </div>
       </div>
@@ -613,21 +579,22 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SHEET 5: ОТЧЁТ ЗА ДЕНЬ (АВТОСОХРАНЕНИЕ ПРИ СМЕНЕ ДНЯ + РЕДАКТОР)      -->
+  <!-- SHEET 5: ОТЧЁТ ЗА ДЕНЬ                                                -->
   <!-- ===================================================================== -->
   <section id="sheet-daily" class="hidden max-w-3xl mx-auto space-y-4">
     <div class="warm-card p-4 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 id="daily-form-title" class="text-base font-extrabold text-[#3b1b12] flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-[#d66242]"></span>
-            <span>Отчёт за день</span>
-          </h2>
-          <p id="daily-autosave-status" class="text-[11px] text-[#5f726b] font-bold mt-0.5">✓ Карточка дня сохраняется автоматически</p>
-        </div>
-        <button onclick="syncDailyWithLiveBase(true)" class="px-3 py-1.5 rounded-xl bg-[#dce8e4] hover:bg-[#c8dcd5] border border-[#5f726b] text-xs font-extrabold text-[#3b1b12] transition" title="Пересчитать автоматические цифры">
-          🔄 Обновить из таблиц
+        <h2 class="text-base font-extrabold text-[#3b1b12] flex items-center gap-2" id="daily-form-title">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#d66242]"></span>
+          <span>Отчёт за день</span>
+        </h2>
+        <button type="button" onclick="syncDailyWithLiveBase(true)" class="px-3 py-1.5 rounded-xl bg-[#dce8e4] hover:bg-[#c5dad3] border border-[#5f726b] text-xs font-extrabold text-[#3b1b12]">
+          🔄 Обновить цифры из таблиц
         </button>
+      </div>
+
+      <div class="p-2.5 rounded-xl bg-[#f5e6cb] border border-[#dec5a4] text-xs text-[#6e3b2a] leading-relaxed">
+        💡 Поля с пометкой <strong>«авто»</strong> обновляются сами при выкладке, продлении, подготовке и продажах за выбранную дату. Карточка текущего дня сохраняется автоматически и при наступлении новой даты остаётся в списке ниже.
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
@@ -637,28 +604,27 @@
         </div>
         <div>
           <label class="block text-[11px] font-bold uppercase text-[#6e3b2a] mb-1">Обои карточки</label>
-          <div id="daily-wallpaper-picker" class="flex flex-wrap gap-1.5"></div>
+          <div class="flex flex-wrap gap-1.5" id="daily-wallpaper-picker"></div>
         </div>
       </div>
-
-      <p class="text-[11px] text-[#6e3b2a] bg-[#f5e6cb] px-3 py-2 rounded-xl border border-[#dec5a4]">
-        💡 При наступлении новой даты предыдущий день автоматически остаётся в архиве ниже, а форма открывается на новый день. Любую старую карточку можно нажать <strong>✏️ Изм.</strong> и отредактировать.
-      </p>
 
       <div id="daily-form-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
 
       <form onsubmit="addCustomDailyField(event)" class="flex gap-2 pt-2 border-t border-dashed border-[#dec5a4]">
-        <input type="text" id="daily-custom-label" placeholder="Добавить свой пункт в отчёт..." class="warm-input flex-1 text-xs">
-        <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#8f7d5b] text-[#faf4e4] font-extrabold text-xs shrink-0">+ Пункт</button>
+        <input type="text" id="daily-custom-label" placeholder="Добавить свой пункт в отчёт..." class="warm-input flex-1">
+        <button type="submit" class="px-3.5 py-2 rounded-xl bg-[#d66242] text-[#faf4e4] border border-[#3b1b12] text-xs font-extrabold whitespace-nowrap">+ Пункт</button>
       </form>
 
-      <div class="flex gap-2 pt-1">
-        <button onclick="saveDailyReportCard(true)" id="btn-save-daily" class="flex-1 py-3 rounded-xl bg-[#d66242] hover:bg-[#b84e31] text-[#faf4e4] border border-[#3b1b12] font-extrabold text-sm transition">
-          💾 Сохранить карточку дня
-        </button>
-        <button onclick="cancelDailyCardEdit()" id="btn-cancel-daily-edit" class="hidden px-4 py-3 rounded-xl bg-[#f2e4ca] border border-[#dec5a4] font-extrabold text-xs text-[#3b1b12]">
-          К сегодняшнему дню
-        </button>
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <span id="daily-autosave-status" class="text-[11px] font-bold text-[#5f726b]">✓ Карточка дня сохраняется автоматически</span>
+        <div class="flex gap-2">
+          <button type="button" onclick="saveDailyReportCard(true)" class="px-4 py-2.5 rounded-xl bg-[#d66242] hover:bg-[#b84e31] text-[#faf4e4] border border-[#3b1b12] text-xs font-extrabold">
+            💾 Зафиксировать
+          </button>
+          <button type="button" id="btn-cancel-daily-edit" onclick="cancelDailyCardEdit()" class="hidden px-4 py-2.5 rounded-xl bg-[#f2e4ca] border border-[#dec5a4] text-xs font-extrabold">
+            Готово
+          </button>
+        </div>
       </div>
     </div>
 
@@ -3084,6 +3050,22 @@ function askDeleteItem(id) {
   document.getElementById('confirm-modal').classList.add('flex');
 }
 
+function askResetDatabase() {
+  document.getElementById('confirm-modal-text').textContent = 'Очистить текущую базу товаров перед чистым импортом двух файлов? (Карточки отчёта за день сохранятся).';
+  const okBtn = document.getElementById('confirm-modal-ok');
+  okBtn.textContent = 'Очистить';
+  okBtn.className = 'py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold';
+  okBtn.onclick = () => {
+    items = [];
+    saveAllState();
+    closeConfirmModal();
+    renderEverything();
+    showToast('База очищена! Теперь загрузите оба файла через ⬆️ Импорт');
+  };
+  document.getElementById('confirm-modal').classList.remove('hidden');
+  document.getElementById('confirm-modal').classList.add('flex');
+}
+
 function closeConfirmModal() {
   document.getElementById('confirm-modal').classList.add('hidden');
   document.getElementById('confirm-modal').classList.remove('flex');
@@ -3140,11 +3122,45 @@ function handleUniversalImport(evt) {
   if (!file) return;
   const reader = new FileReader();
 
+  function areTitlesSimilar(t1, t2) {
+    const clean = (s) => (s || '').toLowerCase()
+      .replace(/\(2 профиль\)|2 профиль|от феи|книга|книги|книжка/g, '')
+      .replace(/[^a-zа-яё0-9\s]/g, ' ')
+      .trim();
+    const a = clean(t1);
+    const b = clean(t2);
+    if (!a || !b) return false;
+    if (a === b || a.includes(b) || b.includes(a)) return true;
+    const wordsA = a.split(/\s+/).filter(w => w.length >= 3);
+    const wordsB = b.split(/\s+/).filter(w => w.length >= 3);
+    if (!wordsA.length || !wordsB.length) return false;
+    return wordsA.some(wa => wordsB.some(wb => wa.slice(0, 4) === wb.slice(0, 4)));
+  }
+
+  function daysBetweenIso(d1, d2) {
+    if (!d1 || !d2) return 999;
+    const a = new Date(d1.slice(0, 10) + 'T00:00:00');
+    const b = new Date(d2.slice(0, 10) + 'T00:00:00');
+    return Math.abs(Math.round((a - b) / (1000 * 60 * 60 * 24)));
+  }
+
+  function mergeChannelsObj(c1, c2) {
+    return {
+      avito1: Boolean(c1?.avito1 || c2?.avito1),
+      vlada: Boolean(c1?.vlada || c2?.vlada),
+      wb: Boolean(c1?.wb || c2?.wb),
+      tg: Boolean(c1?.tg || c2?.tg),
+      wa: Boolean(c1?.wa || c2?.wa),
+      max: Boolean(c1?.max || c2?.max)
+    };
+  }
+
   reader.onload = function(e) {
     try {
       const json = JSON.parse(e.target.result);
 
-      if (json && Array.isArray(json.items)) {
+      // 1. Полная резервная копия нового приложения
+      if (json && Array.isArray(json.items) && json.unified_version) {
         items = json.items;
         if (Array.isArray(json.wbCategories)) wbCategories = json.wbCategories;
         if (Array.isArray(json.daily_cards)) saveDailyCards(json.daily_cards);
@@ -3155,75 +3171,96 @@ function handleUniversalImport(evt) {
         return;
       }
 
+      // 2. Умный импорт из старого Трекера лимитов Авито (с защитой от дублей)
       if (json && Array.isArray(json.ads)) {
-        let added = 0;
-        json.ads.forEach((ad, idx) => {
+        // Сначала группируем повторяющиеся строки-продления внутри самого файла Авито
+        const groupedAds = [];
+        json.ads.forEach((ad) => {
           const isSold = Boolean((ad.sd && ad.sd.trim() !== '') || (Number(ad.ss) > 0));
           const soldWhere = isSold ? normalizeSoldWhere(ad.w, true) : '';
           const prof = ad.p === 'p2' ? 'p2' : 'p1';
-          const chMap = {
-            avito1: prof === 'p1',
-            vlada: prof === 'p2',
-            wb: soldWhere === 'ВБ',
-            tg: soldWhere === 'Телеграм',
-            wa: soldWhere === 'Вацап',
-            max: soldWhere === 'Мах'
-          };
-          items.push({
-            id: ad.id || ('imp_av_' + Date.now() + '_' + idx),
-            title: ad.t || 'Без названия',
-            createdDate: ad.d || getMoscowDateStr(),
-            inPrep: false,
-            photographed: false,
-            photoDate: '',
-            photosReady: false,
-            readyDate: '',
-            draftWb: false,
-            draftAvito: false,
-            isListed: true,
-            channels: chMap,
-            channelDates: { [prof === 'p1' ? 'avito1' : 'vlada']: ad.d },
-            avitoProfile: prof,
-            avitoSub: ad.sub || '1',
-            avitoDate: ad.d || '',
-            avitoStatus: ad.tp || 'Новое объявление',
-            avitoHistory: [],
-            c1: ad.c1 || '',
-            c2: ad.c2 || '',
-            c3: ad.c3 || '',
-            wbCategory: '',
-            fromFairy: (ad.t || '').toLowerCase().includes('феи'),
-            hasReview: false,
-            reviewDate: '',
-            soldDate: ad.sd || '',
-            soldSum: Number(ad.ss) || 0,
-            soldWhere
-          });
-          added++;
-        });
-        saveAllState();
-        renderEverything();
-        showToast(`✅ Импортировано из Трекера Авито: ${added}`);
-        return;
-      }
+          const dupAd = isSold ? groupedAds.find(g =>
+            g.sd === ad.sd &&
+            Number(g.ss) === Number(ad.ss) &&
+            g.soldWhere === soldWhere &&
+            areTitlesSimilar(g.t, ad.t)
+          ) : null;
 
-      if (json && (Array.isArray(json.sales) || Array.isArray(json.prep_items))) {
+          if (dupAd) {
+            dupAd.history.push({ date: ad.d, profile: prof, sub: ad.sub || '1', status: ad.tp || 'Продление' });
+            if (ad.d > dupAd.d) {
+              dupAd.d = ad.d;
+              dupAd.tp = ad.tp || dupAd.tp;
+            }
+          } else {
+            groupedAds.push({
+              ...ad,
+              prof,
+              isSold,
+              soldWhere,
+              history: []
+            });
+          }
+        });
+
         let added = 0;
-        if (Array.isArray(json.sales)) {
-          json.sales.forEach((s, idx) => {
-            const where = normalizeSoldWhere(s.platform, true);
-            const chMap = {
-              avito1: where === 'Авито 1',
-              vlada: where === 'Влада',
-              wb: where === 'ВБ',
-              tg: where === 'Телеграм',
-              wa: where === 'Вацап',
-              max: where === 'Мах'
-            };
+        let merged = 0;
+
+        groupedAds.forEach((ad, idx) => {
+          const chMap = {
+            avito1: ad.prof === 'p1',
+            vlada: ad.prof === 'p2',
+            wb: ad.soldWhere === 'ВБ',
+            tg: ad.soldWhere === 'Телеграм',
+            wa: ad.soldWhere === 'Вацап',
+            max: ad.soldWhere === 'Мах'
+          };
+
+          // Ищем, нет ли уже этой продажи в базе (например, загруженной из sales_backup)
+          let existingMatch = null;
+          if (ad.isSold && Number(ad.ss) > 0) {
+            existingMatch = items.find(it => {
+              if (!it.soldDate || Number(it.soldSum) !== Number(ad.ss)) return false;
+              const sameDate = it.soldDate === ad.sd;
+              const springApprox = (ad.sd && (ad.sd.startsWith('2026-04-') || ad.sd.startsWith('2026-05-')) &&
+                                    it.soldDate.slice(0, 7) === ad.sd.slice(0, 7) &&
+                                    areTitlesSimilar(it.title, ad.t));
+              const closeDateSimilarName = daysBetweenIso(it.soldDate, ad.sd) <= 3 && areTitlesSimilar(it.title, ad.t);
+              return (sameDate && (it.soldWhere === ad.soldWhere || areTitlesSimilar(it.title, ad.t))) ||
+                     springApprox ||
+                     closeDateSimilarName;
+            });
+          } else if (!ad.isSold) {
+            // Для непроданных проверяем, не загружали ли уже этот файл
+            existingMatch = items.find(it =>
+              !it.soldDate &&
+              it.avitoDate === ad.d &&
+              it.avitoProfile === ad.prof &&
+              areTitlesSimilar(it.title, ad.t)
+            );
+          }
+
+          if (existingMatch) {
+            existingMatch.channels = mergeChannelsObj(existingMatch.channels, chMap);
+            existingMatch.avitoProfile = ad.prof;
+            existingMatch.avitoSub = ad.sub || existingMatch.avitoSub || '1';
+            existingMatch.avitoDate = ad.d || existingMatch.avitoDate;
+            existingMatch.avitoStatus = ad.tp || existingMatch.avitoStatus;
+            existingMatch.c1 = ad.c1 || existingMatch.c1;
+            existingMatch.c2 = ad.c2 || existingMatch.c2;
+            existingMatch.c3 = ad.c3 || existingMatch.c3;
+            if (ad.history.length) {
+              existingMatch.avitoHistory = [...(existingMatch.avitoHistory || []), ...ad.history];
+            }
+            if ((ad.t || '').length > (existingMatch.title || '').length) {
+              existingMatch.title = ad.t;
+            }
+            merged++;
+          } else {
             items.push({
-              id: 'imp_sl_' + (s.id || (Date.now() + '_' + idx)),
-              title: s.product || 'Товар',
-              createdDate: s.sale_date || getMoscowDateStr(),
+              id: ad.id || ('imp_av_' + Date.now() + '_' + idx),
+              title: ad.t || 'Без названия',
+              createdDate: ad.d || getMoscowDateStr(),
               inPrep: false,
               photographed: false,
               photoDate: '',
@@ -3233,24 +3270,105 @@ function handleUniversalImport(evt) {
               draftAvito: false,
               isListed: true,
               channels: chMap,
-              channelDates: {},
-              avitoProfile: where === 'Влада' ? 'p2' : 'p1',
-              avitoSub: '1',
-              avitoDate: (chMap.avito1 || chMap.vlada) ? s.sale_date : '',
-              avitoStatus: 'Новое объявление',
-              avitoHistory: [],
-              c1: '', c2: '', c3: '',
+              channelDates: { [ad.prof === 'p1' ? 'avito1' : 'vlada']: ad.d },
+              avitoProfile: ad.prof,
+              avitoSub: ad.sub || '1',
+              avitoDate: ad.d || '',
+              avitoStatus: ad.tp || 'Новое объявление',
+              avitoHistory: ad.history,
+              c1: ad.c1 || '',
+              c2: ad.c2 || '',
+              c3: ad.c3 || '',
               wbCategory: '',
-              fromFairy: Boolean(s.from_fairy),
-              hasReview: Boolean(s.has_review),
-              reviewDate: s.has_review ? s.sale_date : '',
-              soldDate: s.sale_date || '',
-              soldSum: Number(s.amount) || 0,
-              soldWhere: where
+              fromFairy: (ad.t || '').toLowerCase().includes('феи'),
+              hasReview: false,
+              reviewDate: '',
+              soldDate: ad.sd || '',
+              soldSum: Number(ad.ss) || 0,
+              soldWhere: ad.soldWhere
             });
             added++;
+          }
+        });
+
+        saveAllState();
+        renderEverything();
+        showToast(`✅ Авито: объединено ${merged} совпадений, добавлено ${added} новых`);
+        return;
+      }
+
+      // 3. Умный импорт из Учёта продаж (с объединением с уже загруженным Авито)
+      if (json && (Array.isArray(json.sales) || Array.isArray(json.prep_items))) {
+        let added = 0;
+        let merged = 0;
+
+        if (Array.isArray(json.sales)) {
+          json.sales.forEach((s, idx) => {
+            const where = normalizeSoldWhere(s.platform, true);
+            const amt = Number(s.amount) || 0;
+            const chMap = {
+              avito1: where === 'Авито 1',
+              vlada: where === 'Влада',
+              wb: where === 'ВБ',
+              tg: where === 'Телеграм',
+              wa: where === 'Вацап',
+              max: where === 'Мах'
+            };
+
+            const existingMatch = items.find(it => {
+              if (!it.soldDate || Number(it.soldSum) !== amt) return false;
+              const sameDate = it.soldDate === s.sale_date;
+              const springApprox = (s.sale_date && (s.sale_date.startsWith('2026-04-') || s.sale_date.startsWith('2026-05-')) &&
+                                    it.soldDate.slice(0, 7) === s.sale_date.slice(0, 7) &&
+                                    areTitlesSimilar(it.title, s.product));
+              const closeDateSimilarName = daysBetweenIso(it.soldDate, s.sale_date) <= 3 && areTitlesSimilar(it.title, s.product);
+              return (sameDate && (it.soldWhere === where || areTitlesSimilar(it.title, s.product))) ||
+                     springApprox ||
+                     closeDateSimilarName;
+            });
+
+            if (existingMatch) {
+              existingMatch.channels = mergeChannelsObj(existingMatch.channels, chMap);
+              existingMatch.soldDate = s.sale_date || existingMatch.soldDate;
+              existingMatch.soldWhere = where;
+              existingMatch.fromFairy = Boolean(s.from_fairy) || existingMatch.fromFairy;
+              existingMatch.hasReview = Boolean(s.has_review) || existingMatch.hasReview;
+              if (s.has_review && !existingMatch.reviewDate) existingMatch.reviewDate = s.sale_date;
+              merged++;
+            } else {
+              items.push({
+                id: 'imp_sl_' + (s.id || (Date.now() + '_' + idx)),
+                title: s.product || 'Товар',
+                createdDate: s.sale_date || getMoscowDateStr(),
+                inPrep: false,
+                photographed: false,
+                photoDate: '',
+                photosReady: false,
+                readyDate: '',
+                draftWb: false,
+                draftAvito: false,
+                isListed: true,
+                channels: chMap,
+                channelDates: {},
+                avitoProfile: where === 'Влада' ? 'p2' : 'p1',
+                avitoSub: '1',
+                avitoDate: (chMap.avito1 || chMap.vlada) ? s.sale_date : '',
+                avitoStatus: 'Новое объявление',
+                avitoHistory: [],
+                c1: '', c2: '', c3: '',
+                wbCategory: '',
+                fromFairy: Boolean(s.from_fairy),
+                hasReview: Boolean(s.has_review),
+                reviewDate: s.has_review ? s.sale_date : '',
+                soldDate: s.sale_date || '',
+                soldSum: amt,
+                soldWhere: where
+              });
+              added++;
+            }
           });
         }
+
         if (Array.isArray(json.prep_items)) {
           json.prep_items.forEach((p, idx) => {
             const chMap = {
@@ -3262,44 +3380,63 @@ function handleUniversalImport(evt) {
               max: Boolean(p.pubMax)
             };
             const isListed = Object.values(chMap).some(Boolean);
-            items.push({
-              id: 'imp_pr_' + (p.id || (Date.now() + '_' + idx)),
-              title: p.name || 'Товар',
-              createdDate: getMoscowDateStr(),
-              inPrep: true,
-              photographed: Boolean(p.photographed),
-              photoDate: '',
-              photosReady: Boolean(p.photosReady),
-              readyDate: '',
-              draftWb: Boolean(p.draftWb),
-              draftAvito: Boolean(p.draftAvito),
-              isListed,
-              channels: chMap,
-              channelDates: {},
-              avitoProfile: 'p1',
-              avitoSub: '1',
-              avitoDate: chMap.avito1 ? getMoscowDateStr() : '',
-              avitoStatus: 'Новое объявление',
-              avitoHistory: [],
-              c1: 'Личные вещи', c2: 'Одежда, обувь, аксессуары', c3: '',
-              wbCategory: '',
-              fromFairy: false,
-              hasReview: false,
-              reviewDate: '',
-              soldDate: p.sold ? getMoscowDateStr() : '',
-              soldSum: 0,
-              soldWhere: p.sold ? 'Авито 1' : ''
-            });
-            added++;
+            const existingPrepOrAd = items.find(it => !it.soldDate && areTitlesSimilar(it.title, p.name));
+
+            if (existingPrepOrAd) {
+              existingPrepOrAd.inPrep = true;
+              existingPrepOrAd.photographed = Boolean(p.photographed);
+              existingPrepOrAd.photosReady = Boolean(p.photosReady);
+              existingPrepOrAd.draftWb = Boolean(p.draftWb);
+              existingPrepOrAd.draftAvito = Boolean(p.draftAvito);
+              existingPrepOrAd.channels = mergeChannelsObj(existingPrepOrAd.channels, chMap);
+              if (isListed) existingPrepOrAd.isListed = true;
+              merged++;
+            } else {
+              items.push({
+                id: 'imp_pr_' + (p.id || (Date.now() + '_' + idx)),
+                title: p.name || 'Товар',
+                createdDate: getMoscowDateStr(),
+                inPrep: true,
+                photographed: Boolean(p.photographed),
+                photoDate: '',
+                photosReady: Boolean(p.photosReady),
+                readyDate: '',
+                draftWb: Boolean(p.draftWb),
+                draftAvito: Boolean(p.draftAvito),
+                isListed,
+                channels: chMap,
+                channelDates: {},
+                avitoProfile: 'p1',
+                avitoSub: '1',
+                avitoDate: chMap.avito1 ? getMoscowDateStr() : '',
+                avitoStatus: 'Новое объявление',
+                avitoHistory: [],
+                c1: 'Личные вещи', c2: 'Одежда, обувь, аксессуары', c3: '',
+                wbCategory: '',
+                fromFairy: false,
+                hasReview: false,
+                reviewDate: '',
+                soldDate: p.sold ? getMoscowDateStr() : '',
+                soldSum: 0,
+                soldWhere: p.sold ? 'Авито 1' : ''
+              });
+              added++;
+            }
           });
         }
+
         if (Array.isArray(json.daily_cards)) {
           const curCards = loadDailyCards();
-          saveDailyCards([...json.daily_cards, ...curCards]);
+          const mapByDate = new Map();
+          [...json.daily_cards, ...curCards].forEach(c => {
+            if (c && c.date && !mapByDate.has(c.date)) mapByDate.set(c.date, c);
+          });
+          saveDailyCards(Array.from(mapByDate.values()));
         }
+
         saveAllState();
         renderEverything();
-        showToast(`✅ Импортировано из Учёта продаж: ${added}`);
+        showToast(`✅ Продажи: объединено ${merged} совпадений, добавлено ${added}`);
         return;
       }
 
